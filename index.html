@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>九九九二区 | 城市青年共创生活社区</title>
+<meta name="description" content="九九九二区是一个面向城市青年的共创生活社区，聚焦社区文化、周末活动、创作者共建与本地生活方式，把九九九二区打造成有温度的邻里空间。">
+<meta name="keywords" content="九九九二区,城市社区,青年共创,周末活动,社区文化,本地生活">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+  :root{
+    --brand:#1f6f6b;
+    --brand-deep:#14514e;
+    --brand-soft:#e3f2ef;
+    --accent:#e07a4f;
+    --accent-soft:#fbe9df;
+    --ink:#17282a;
+    --ink-2:#3d5456;
+    --muted:#6a8284;
+    --line:#d7e3e2;
+    --bg:#f5f9f8;
+    --card:#ffffff;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(20,81,78,.08);
+    --shadow-hover:0 18px 44px rgba(20,81,78,.16);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.8;
+    font-size:16px;
+  }
+  img{max-width:100%;height:auto;display:block;}
+  a{color:var(--brand);text-decoration:none;}
+  a:hover,a:focus-visible{color:var(--accent);outline:none;}
+  h1,h2,h3{line-height:1.35;margin:0 0 .6em;font-weight:700;}
+  h1{font-size:clamp(1.7rem,4.2vw,2.9rem);letter-spacing:.5px;}
+  h2{font-size:clamp(1.3rem,2.6vw,1.9rem);}
+  h3{font-size:clamp(1.05rem,1.7vw,1.25rem);}
+  p{margin:0 0 1em;}
+  .wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 5vw;}
+  .section{padding:clamp(2.6rem,6vw,4.6rem) 0;}
+  .eyebrow{
+    display:inline-block;font-size:.8rem;letter-spacing:.18em;
+    color:var(--brand);background:var(--brand-soft);
+    padding:.28em .9em;border-radius:999px;margin-bottom:.9em;
+  }
+  .lead{color:var(--ink-2);max-width:62ch;}
+
+  /* Header */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(245,249,248,.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-bar{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:1rem;padding:.75rem 5vw;max-width:1280px;margin:0 auto;
+  }
+  .logo{
+    display:flex;align-items:center;gap:.55rem;
+    font-weight:800;font-size:1.12rem;color:var(--brand-deep);
+    letter-spacing:.04em;white-space:nowrap;
+  }
+  .logo .dot{
+    width:26px;height:26px;border-radius:9px;
+    background:linear-gradient(135deg,var(--brand),var(--accent));
+    display:inline-block;
+  }
+  .logo:hover{color:var(--brand-deep);}
+  nav.main ul{
+    display:flex;gap:1.35rem;list-style:none;margin:0;padding:0;align-items:center;
+  }
+  nav.main a{
+    color:var(--ink-2);font-size:.95rem;font-weight:600;
+    padding:.3em 0;border-bottom:2px solid transparent;transition:.22s;
+  }
+  nav.main a:hover,nav.main a:focus-visible{border-color:var(--accent);color:var(--brand-deep);}
+  .nav-tools{display:flex;align-items:center;gap:.6rem;}
+  .btn{
+    display:inline-block;cursor:pointer;border:none;font:inherit;
+    border-radius:999px;padding:.62em 1.3em;font-weight:600;font-size:.92rem;
+    transition:.25s;background:var(--brand);color:#fff;
+  }
+  .btn:hover,.btn:focus-visible{background:var(--brand-deep);color:#fff;transform:translateY(-2px);}
+  .btn.ghost{background:transparent;color:var(--brand-deep);border:1.5px solid var(--line);}
+  .btn.ghost:hover,.btn.ghost:focus-visible{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-deep);}
+  .btn.accent{background:var(--accent);}
+  .btn.accent:hover,.btn.accent:focus-visible{background:#c9633a;}
+  .menu-toggle{
+    display:none;background:transparent;border:1.5px solid var(--line);
+    color:var(--brand-deep);border-radius:12px;padding:.45em .7em;
+    font-size:1.1rem;cursor:pointer;
+  }
+  @media (max-width:900px){
+    .menu-toggle{display:inline-block;}
+    nav.main{
+      position:absolute;left:0;right:0;top:100%;
+      background:#fff;border-bottom:1px solid var(--line);
+      box-shadow:var(--shadow);
+      max-height:0;overflow:hidden;transition:max-height .34s ease;
+    }
+    nav.main.open{max-height:420px;}
+    nav.main ul{flex-direction:column;align-items:stretch;gap:0;padding:.4rem 5vw 1rem;}
+    nav.main li+li{border-top:1px solid var(--line);}
+    nav.main a{display:block;padding:.85em 0;}
+  }
+
+  /* Hero */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(1200px 500px at 90% -10%,var(--brand-soft),transparent 70%),
+      radial-gradient(900px 420px at -10% 110%,var(--accent-soft),transparent 70%),
+      var(--bg);
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.4rem,4vw,3.2rem);
+    align-items:center;padding:clamp(2.2rem,6vw,4.6rem) 0;
+  }
+  .hero h1{margin-bottom:.4em;}
+  .hero h1 span{color:var(--brand);}
+  .hero .lead{font-size:clamp(1rem,1.4vw,1.12rem);}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem;}
+  .hero-figure{
+    border-radius:26px;overflow:hidden;box-shadow:var(--shadow);
+    transform:rotate(.6deg);transition:.5s;
+  }
+  .hero-figure:hover{transform:rotate(0) scale(1.012);box-shadow:var(--shadow-hover);}
+  .hero-figure img{aspect-ratio:4/3.4;object-fit:cover;width:100%;}
+  @media (max-width:820px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-figure{order:-1;}
+  }
+  .stats{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+    gap:1rem;margin-top:2rem;padding-top:1.6rem;border-top:1px dashed var(--line);
+  }
+  .stat b{display:block;font-size:clamp(1.5rem,3vw,2.1rem);color:var(--brand-deep);line-height:1.2;}
+  .stat span{font-size:.85rem;color:var(--muted);}
+
+  /* Generic cards */
+  .grid{display:grid;gap:1.3rem;}
+  .grid-3{grid-template-columns:repeat(auto-fit,minmax(255px,1fr));}
+  .grid-2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.5rem;box-shadow:var(--shadow);transition:.3s;display:flex;flex-direction:column;
+  }
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);border-color:#bcd6d3;}
+  .card h3{color:var(--brand-deep);}
+  .card p:last-child{margin-bottom:0;}
+  .tag{
+    display:inline-block;font-size:.76rem;letter-spacing:.06em;font-weight:600;
+    color:var(--brand-deep);background:var(--brand-soft);
+    border-radius:999px;padding:.2em .8em;margin-bottom:.7em;
+  }
+  .tag.warm{background:var(--accent-soft);color:#a1481f;}
+
+  /* About / split */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.6rem,4vw,3rem);align-items:center;}
+  .split img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:5/4;object-fit:cover;width:100%;}
+  @media (max-width:820px){.split{grid-template-columns:1fr;}}
+
+  /* activity cards with images */
+  .act{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;box-shadow:var(--shadow);transition:.3s;display:flex;flex-direction:column;
+  }
+  .act:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);}
+  .act img{aspect-ratio:16/10;object-fit:cover;width:100%;transition:.5s;}
+  .act:hover img{transform:scale(1.045);}
+  .act .body{padding:1.2rem 1.3rem 1.4rem;display:flex;flex-direction:column;flex:1;}
+  .act .meta{font-size:.8rem;color:var(--muted);margin-bottom:.4em;letter-spacing:.03em;}
+  .act h3{margin-bottom:.4em;}
+  .act p{font-size:.94rem;color:var(--ink-2);}
+  .act .foot{margin-top:auto;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;}
+
+  /* filter */
+  .filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 1.6rem;}
+  .chip{
+    cursor:pointer;border:1.5px solid var(--line);background:#fff;color:var(--ink-2);
+    border-radius:999px;padding:.45em 1.1em;font-size:.88rem;font-weight:600;transition:.22s;
+  }
+  .chip:hover{border-color:var(--brand);color:var(--brand-deep);}
+  .chip.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+  .hide{display:none !important;}
+
+  /* voices / quote */
+  .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.3rem;}
+  .quote{
+    background:var(--card);border-left:4px solid var(--accent);
+    border-radius:14px;padding:1.4rem 1.5rem;box-shadow:var(--shadow);
+  }
+  .quote p{color:var(--ink-2);font-size:.96rem;}
+  .quote .who{font-weight:700;color:var(--brand-deep);font-size:.9rem;}
+  .quote .who small{font-weight:400;color:var(--muted);}
+
+  /* FAQ */
+  .faq-item{border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:.9rem;overflow:hidden;}
+  .faq-q{
+    width:100%;text-align:left;background:transparent;border:none;font:inherit;font-weight:700;
+    color:var(--brand-deep);padding:1.1rem 1.3rem;cursor:pointer;
+    display:flex;justify-content:space-between;gap:1rem;align-items:center;transition:.2s;
+  }
+  .faq-q:hover,.faq-q:focus-visible{background:var(--brand-soft);}
+  .faq-q .ico{transition:.3s;color:var(--accent);font-weight:800;flex:none;}
+  .faq-item.open .ico{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .34s ease;}
+  .faq-a p{padding:0 1.3rem 1.15rem;margin:0;color:var(--ink-2);font-size:.95rem;}
+
+  /* newsletter / CTA */
+  .cta{
+    background:linear-gradient(135deg,var(--brand-deep),var(--brand) 62%,#2c8a82);
+    color:#eaf7f5;border-radius:26px;padding:clamp(2rem,5vw,3.4rem);
+    display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;
+  }
+  .cta h2{color:#fff;}
+  .cta p{color:#d4ece9;}
+  .cta form{display:flex;gap:.6rem;flex-wrap:wrap;}
+  .cta input[type=email]{
+    flex:1 1 200px;min-width:0;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);
+    background:rgba(255,255,255,.12);color:#fff;padding:.8em 1.2em;font:inherit;
+  }
+  .cta input::placeholder{color:#c7e4e1;}
+  .cta input:focus-visible{outline:2px solid #fff;outline-offset:2px;}
+  @media (max-width:760px){.cta{grid-template-columns:1fr;}}
+
+  /* toast */
+  .toast{
+    position:fixed;left:50%;bottom:28px;transform:translate(-50%,140%);
+    background:var(--ink);color:#fff;padding:.7em 1.4em;border-radius:999px;
+    font-size:.9rem;z-index:99;transition:transform .35s ease;box-shadow:0 10px 30px rgba(0,0,0,.25);
+  }
+  .toast.show{transform:translate(-50%,0);}
+
+  /* back top */
+  .top-btn{
+    position:fixed;right:20px;bottom:24px;z-index:60;width:46px;height:46px;border-radius:50%;
+    border:none;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+    box-shadow:var(--shadow-hover);opacity:0;pointer-events:none;transition:.3s;
+  }
+  .top-btn.show{opacity:1;pointer-events:auto;}
+  .top-btn:hover{background:var(--brand-deep);}
+
+  /* footer */
+  footer.site{
+    background:#0f3c3a;color:#bfd9d6;margin-top:2rem;
+    padding:clamp(2.4rem,5vw,3.6rem) 0 1.6rem;
+  }
+  footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem;}
+  footer h4{color:#fff;font-size:1rem;margin:0 0 .9em;}
+  footer a{color:#bfd9d6;font-size:.92rem;}
+  footer a:hover,footer a:focus-visible{color:#fff;}
+  footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.5em;}
+  footer .copy{border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1.2rem;font-size:.84rem;color:#93b5b2;}
+  @media (max-width:820px){footer .cols{grid-template-columns:1fr 1fr;}}
+  @media (max-width:520px){footer .cols{grid-template-columns:1fr;}}
+
+  /* timeline */
+  .timeline{display:grid;gap:1rem;margin-top:1.5rem;}
+  .tl-item{
+    display:grid;grid-template-columns:92px 1fr;gap:1.1rem;
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.3rem;
+    transition:.25s;
+  }
+  .tl-item:hover{border-color:#b9d6d2;transform:translateX(4px);}
+  .tl-item b{color:var(--accent);font-size:1rem;}
+  .tl-item p{margin:0;font-size:.94rem;color:var(--ink-2);}
+  @media (max-width:520px){.tl-item{grid-template-columns:1fr;gap:.4rem;}}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav-bar">
+    <a class="logo" href="#top"><span class="dot" aria-hidden="true"></span>九九九二区</a>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">关于社区</a></li>
+        <li><a href="#life">社区生活</a></li>
+        <li><a href="#events">周末活动</a></li>
+        <li><a href="#creators">共创者</a></li>
+        <li><a href="#story">社区故事</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <a class="btn ghost" href="#join">加入我们</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mainNav">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">城市 · 邻里 · 共创</span>
+        <h1 id="hero-title">九九九二区，让邻里重新成为<span>生活方式</span></h1>
+        <p class="lead">九九九二区不是一个冷冰冰的门牌号，而是一群城市年轻人共同经营的生活社区。我们把空闲的工作日晚间、周末的整块时间、擅长又不吝分享的手艺，编织成可以随时走进去的公共客厅、共享厨房与社区小剧场。</p>
+        <p class="lead">在这里，你可以报名一场手冲咖啡工作坊，也可以在楼下的旧物交换中找到下一段对话的起点；可以成为共创者，把自己的技能变成一节公开课；也可以只是单纯地来坐坐，在长桌上翻开一本书。</p>
+        <div class="hero-actions">
+          <a class="btn accent" href="#events">查看本周活动</a>
+          <a class="btn ghost" href="#creators">认识共创者</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>3200+</b><span>社区登记成员</span></div>
+          <div class="stat"><b>148 场</b><span>累计社区活动</span></div>
+          <div class="stat"><b>26 位</b><span>常驻共创者</span></div>
+          <div class="stat"><b>4.8 / 5</b><span>成员满意度</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=70" alt="九九九二区社区成员在公共客厅围坐交流" loading="eager" width="1000" height="850">
+      </figure>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <span class="eyebrow">关于九九九二区</span>
+          <h2 id="about-title">从一块闲置空间，长成一片有呼吸的社区</h2>
+          <p>九九九二区的起点是一间被长期闲置的临街铺面。几位住在附近的年轻人把它简单收拾出来，摆上长桌和书架，最初只是想做一处可以安静加班的角落。后来，来的人越来越多，话题从工作延伸到做饭、种花、摄影、旧物修复，一个自然的公共生活雏形就这样形成了。</p>
+          <p>现在的九九九二区由成员共同维护：有人负责每周的活动排期，有人打理天台的小菜园，有人主导社区空间的软装更新。我们坚持三条朴素的原则——<strong>开放、可持续、共同承担</strong>。所有空间对成员开放预约，所有活动坚持低门槛与志愿分享，所有收益优先回流到社区维护与公益场次。</p>
+          <p>我们相信，社区的质感不来自宏大的口号，而来自每一次被认真对待的相遇。九九九二区希望成为这样的地方：你搬进这片街区时，第一件想做的事是来打个招呼；你离开时，会有人记得你擅长的那道菜。</p>
+        </div>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=900&q=70" alt="九九九二区共享厨房里成员一起准备食材" loading="lazy" width="900" height="720">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Life -->
+  <section class="section" id="life" aria-labelledby="life-title" style="background:linear-gradient(180deg,#eef6f4,#f5f9f8);">
+    <div class="wrap">
+      <span class="eyebrow">社区生活</span>
+      <h2 id="life-title">日常里的四个角落，构成九九九二区的慢节奏</h2>
+      <p class="lead">社区生活不是一次性事件，而是可以被反复抵达的日常。我们把九九九二区的公共空间分成四个常用角落，每个角落都有固定的开放时段与自愿值守的成员。</p>
+      <div class="grid grid-3" style="margin-top:1.8rem;">
+        <article class="card">
+          <span class="tag">公共客厅</span>
+          <h3>长桌与书架</h3>
+          <p>白天适合阅读与远程办公，晚上则变成聊天、桌游与小型分享会的主场。书架上的书由成员自愿捐赠并留下推荐语，借阅不需要手续，只需要在离开时放回原处。</p>
+        </article>
+        <article class="card">
+          <span class="tag warm">共享厨房</span>
+          <h3>一周两次的共煮</h3>
+          <p>每周三与周六晚间是九九九二区的共煮时段。成员自带食材或加入公共采购，按主题完成一桌家常菜。厨房同时开放给想练习新菜谱的人，设备与基础调味料由社区共同维护。</p>
+        </article>
+        <article class="card">
+          <span class="tag">天台菜园</span>
+          <h3>从一盆薄荷开始</h3>
+          <p>天台的三十多个种植箱由成员认领，香草、小番茄与叶菜是常年主角。菜园志愿者会记录生长日志，每周六上午开放种植体验，收获优先用于共煮时段与社区公益餐。</p>
+        </article>
+        <article class="card">
+          <span class="tag warm">小剧场</span>
+          <h3>四十席的放映与朗读</h3>
+          <p>可移动座椅的小剧场用于独立电影放映、剧本朗读与小型演出。每场结束都保留十五分钟讨论，九九九二区鼓励观众带着问题离场，而不是只带走一段打卡照片。</p>
+        </article>
+        <article class="card">
+          <span class="tag">旧物中转站</span>
+          <h3>让物品继续被使用</h3>
+          <p>成员可以把闲置的书、厨具、花器放上中转架，附一张写明来源与使用建议的小卡片。每月最后一个周日举办旧物交换日，剩余物品统一捐赠给合作机构。</p>
+        </article>
+        <article class="card">
+          <span class="tag warm">邻里信箱</span>
+          <h3>慢一点，写封信</h3>
+          <p>九九九二区在入口处设置了一面邻里信箱墙，可以留言给未来的活动、给某位共创者，或只是写给下一个来的人。我们定期整理并在公共客厅展示那些获得授权的文字。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Events -->
+  <section class="section" id="events" aria-labelledby="events-title">
+    <div class="wrap">
+      <span class="eyebrow">周末活动</span>
+      <h2 id="events-title">九九九二区近期活动排期</h2>
+      <p class="lead">所有活动均以成员需求为出发点，报名满 8 人开放，超出名额自动进入候补。点击筛选标签可以查看不同类型的场次。</p>
+
+      <div class="filter-bar" role="group" aria-label="活动类型筛选">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="food">饮食</button>
+        <button class="chip" data-filter="craft">手作</button>
+        <button class="chip" data-filter="talk">分享</button>
+        <button class="chip" data-filter="outdoor">户外</button>
+      </div>
+
+      <div class="grid grid-2" id="eventList">
+        <article class="act" data-type="food">
+          <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=860&q=70" alt="九九九二区手冲咖啡工作坊现场" loading="lazy" width="860" height="540">
+          <div class="body">
+            <div class="meta">12 月 6 日 · 周六 14:00 · 共享厨房</div>
+            <h3>手冲咖啡的五个变量</h3>
+            <p>由共创者林岸带大家从水温、研磨度、粉水比、注水节奏与豆子新鲜度出发，完成三组对照冲煮。现场提供两款当季豆子与各自的风味记录卡。</p>
+            <div class="foot">
+              <button class="btn ghost like-btn" data-count="46">♡ 收藏 <span class="num">46</span></button>
+              <button class="btn ghost copy-btn">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="act" data-type="craft">
+          <img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=860&q=70" alt="九九九二区旧物修复手作活动现场" loading="lazy" width="860" height="540">
+          <div class="body">
+            <div class="meta">12 月 13 日 · 周六 10:30 · 公共客厅</div>
+            <h3>旧木器修复入门</h3>
+            <p>从清洁、打磨到上蜡，一起修复一把旧木凳或一块砧板。工具由社区提供，参与者可以自带家中闲置的木器，也欢迎先来观摩再决定是否动手。</p>
+            <div class="foot">
+              <button class="btn ghost like-btn" data-count="38">♡ 收藏 <span class="num">38</span></button>
+              <button class="btn ghost copy-btn">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="act" data-type="talk">
+          <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=860&q=70" alt="九九九二区小剧场里的社区分享会" loading="lazy" width="860" height="540">
+          <div class="body">
+            <div class="meta">12 月 14 日 · 周日 19:00 · 小剧场</div>
+            <h3>街区记忆分享会</h3>
+            <p>邀请在老街区住了二十年的邻里讲述变化，也邀请刚搬来的成员分享选择这里的理由。九九九二区会现场录音整理为口述档案，参与者可获一份节选。</p>
+            <div class="foot">
+              <button class="btn ghost like-btn" data-count="61">♡ 收藏 <span class="num">61</span></button>
+              <button class="btn ghost copy-btn">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="act" data-type="outdoor">
+          <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=860&q=70" alt="九九九二区清晨城市步行活动的街景" loading="lazy" width="860" height="540">
+          <div class="body">
+            <div class="meta">12 月 20 日 · 周六 07:30 · 街心公园集合</div>
+            <h3>清晨六公里的城市观察</h3>
+            <p>从街心公园出发，沿着旧仓库、菜市场与河道慢跑，途中三次停留记录街角细节。九九九二区为每位参与者准备一条可重复使用的观察手环。</p>
+            <div class="foot">
+              <button class="btn ghost like-btn" data-count="29">♡ 收藏 <span class="num">29</span></button>
+              <button class="btn ghost copy-btn">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="act" data-type="food">
+          <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=860&q=70" alt="九九九二区共享厨房的冬令共煮晚宴" loading="lazy" width="860" height="540">
+          <div class="body">
+            <div class="meta">12 月 27 日 · 周六 17:30 · 共享厨房</div>
+            <h3>冬令共煮：一锅慢汤</h3>
+            <p>以时令根茎与豆类为主角，分成采购、备料与守锅三组协作完成一桌晚宴。饭后不急着散去，留出一小时交换各自家中过冬的拿手菜心得。</p>
+            <div class="foot">
+              <button class="btn ghost like-btn" data-count="74">♡ 收藏 <span class="num">74</span></button>
+              <button class="btn ghost copy-btn">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="act" data-type="craft">
+          <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=860&q=70" alt="九九九二区天台菜园种植体验课" loading="lazy" width="860" height="540">
+          <div class="body">
+            <div class="meta">2027 年 1 月 10 日 · 周日 15:00 · 天台菜园</div>
+            <h3>香草认领与冬季养护</h3>
+            <p>了解薄荷、迷迭香与百里香在低温下的养护要点，认领一只属于自己的种植箱。九九九二区会提供种苗与基础工具，并建立持续的养护提醒。</p>
+            <div class="foot">
+              <button class="btn ghost like-btn" data-count="33">♡ 收藏 <span class="num">33</span></button>
+              <button class="btn ghost copy-btn">复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Creators -->
+  <section class="section" id="creators" aria-labelledby="creators-title" style="background:linear-gradient(180deg,#f5f9f8,#eaf3f1);">
+    <div class="wrap">
+      <span class="eyebrow">共创者</span>
+      <h2 id="creators-title">把擅长的事，变成社区里可以被共享的部分</h2>
+      <p class="lead">九九九二区的共创者不是固定的“讲师”，而是愿意在某个周末拿出来分享一段经验的普通成员。社区为他们提供空间、排期与必要的物料支持，他们则为社区带回一场场真实可参与的现场。</p>
+      <div class="grid grid-3" style="margin-top:1.8rem;">
+        <article class="card">
+          <span class="tag">咖啡与风味</span>
+          <h3>林岸</h3>
+          <p>咖啡馆主理人，擅长把专业冲煮语言翻译成新手也能听懂的三句话。负责九九九二区的手冲工作坊与风味记录板，最近在研究如何在家庭器具条件下稳定复现一支浅烘焙豆子的花果调。</p>
+        </article>
+        <article class="card">
+          <span class="tag warm">木作与修复</span>
+          <h3>顾迟</h3>
+          <p>结构工程师，周末是一名旧物修复爱好者。坚持“先修再用”的理念，带成员从最简单的清洁与上蜡开始，让闲置家具重新回到日常生活中。</p>
+        </article>
+        <article class="card">
+          <span class="tag">植物与饮食</span>
+          <h3>苏禾</h3>
+          <p>食物研究者，负责共享厨房的时令菜单设计与天台菜园的轮作计划。她主张顺着季节吃饭，也主张把厨房变成一个讨论食物来源的地方。</p>
+        </article>
+        <article class="card">
+          <span class="tag warm">影像与记录</span>
+          <h3>陈屿</h3>
+          <p>纪录片剪辑师，主导九九九二区的街区影像档案项目。他会带着成员完成一次简单的采访与拍摄练习，再一起把素材整理成短片，留下这片街区的表情。</p>
+        </article>
+        <article class="card">
+          <span class="tag">声音与剧场</span>
+          <h3>阿弦</h3>
+          <p>独立剧团成员，在小剧场组织剧本朗读与即兴练习。她相信朗读不需要表演经验，只需要一次愿意开口的机会，因此九九九二区的朗读夜始终对零基础开放。</p>
+        </article>
+        <article class="card">
+          <span class="tag warm">社区运营</span>
+          <h3>米朵</h3>
+          <p>负责九九九二区的活动排期与邻里信箱整理。她记得住大多数常来的成员名字，也记得住哪些人最近在找合租、找球友或找一起读书的伙伴。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story / timeline -->
+  <section class="section" id="story" aria-labelledby="story-title">
+    <div class="wrap">
+      <span class="eyebrow">社区故事</span>
+      <h2 id="story-title">九九九二区一路走来的时间线</h2>
+      <p class="lead">社区不是被规划出来的，是被一次次具体的相遇推动着长大的。下面这些节点，记录的是九九九二区如何从一间空铺面，变成今天的样子。</p>
+      <div class="timeline">
+        <div class="tl-item">
+          <b>2023 · 春</b>
+          <p>几位附近住户共同整理出一间临街空铺，摆上第一张长桌与两个书架，九九九二区有了最早的公共客厅。</p>
+        </div>
+        <div class="tl-item">
+          <b>2023 · 秋</b>
+          <p>第一次共煮在一口借来的大锅里发生，十一个人围坐分食，随后自发形成了每周共煮的传统。</p>
+        </div>
+        <div class="tl-item">
+          <b>2024 · 夏</b>
+          <p>天台菜园完成第一轮改造，三十多个种植箱被成员认领，社区开始记录完整的种植与收获日志。</p>
+        </div>
+        <div class="tl-item">
+          <b>2025 · 冬</b>
+          <p>小剧场正式启用，可移动座椅与基础声光设备就位，独立放映与剧本朗读成为固定栏目。</p>
+        </div>
+        <div class="tl-item">
+          <b>2026 · 春</b>
+          <p>九九九二区启动老街口述档案项目，开始系统记录周边居民的生活记忆与街区变迁。</p>
+        </div>
+        <div class="tl-item">
+          <b>2026 · 冬</b>
+          <p>社区登记成员超过三千人，共创者扩充至二十六位，九九九二区开始对外输出空间运营经验。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Voices -->
+  <section class="section" aria-labelledby="voices-title" style="background:linear-gradient(180deg,#eaf3f1,#f5f9f8);">
+    <div class="wrap">
+      <span class="eyebrow">成员说</span>
+      <h2 id="voices-title">他们如何在九九九二区找到自己的位置</h2>
+      <div class="quotes" style="margin-top:1.6rem;">
+        <figure class="quote" style="margin:0;">
+          <p>“刚搬来的时候一个人也不认识，第一次来是参加共煮。那天负责切菜，被人问了一句你平时都做什么，就从那句话说起了。”</p>
+          <figcaption class="who">周其 <small>· 成员，搬来一年</small></figcaption>
+        </figure>
+        <figure class="quote" style="margin:0;">
+          <p>“我把家里闲置的木凳带来修，修好后放在公共客厅继续用。九九九二区让我觉得，物品和关系都可以被修好。”</p>
+          <figcaption class="who">许岚 <small>· 成员，手作爱好者</small></figcaption>
+        </figure>
+        <figure class="quote" style="margin:0;">
+          <p>“在小剧场做了第一次剧本朗读，紧张得念错两处台词，但没有人笑。结束后大家一起聊了半小时，那次之后我成了常客。”</p>
+          <figcaption class="who">孟舟 <small>· 成员，朗读夜参与者</small></figcaption>
+        </figure>
+        <figure class="quote" style="margin:0;">
+          <p>“天台菜园的薄荷长得太快，我分给别人，后来又在共煮里吃到别人用我种的薄荷做的饮品。这种循环很有意思。”</p>
+          <figcaption class="who">罗晚 <small>· 成员，菜园志愿者</small></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Join / CTA -->
+  <section class="section" id="join" aria-labelledby="join-title">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2 id="join-title">加入九九九二区，从一次到访开始</h2>
+          <p>留下邮箱，我们会发送最近一期的活动日历、空间预约方式与共创者申请说明。不频繁打扰，只在真正值得来的时候提醒你。</p>
+        </div>
+        <div>
+          <form id="joinForm" novalidate>
+            <label for="email" style="position:absolute;left:-9999px;">邮箱地址</label>
+            <input type="email" id="email" name="email" placeholder="你的邮箱地址" autocomplete="email" required>
+            <button class="btn accent" type="submit">获取活动日历</button>
+          </form>
+          <p id="formMsg" style="margin:.9rem 0 0;font-size:.88rem;color:#d4ece9;"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <span class="eyebrow">常见问题</span>
+      <h2 id="faq-title">关于九九九二区的常见疑问</h2>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">九九九二区需要付费加入吗？<span class="ico" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>九九九二区的基础登记不收费，公共客厅、书架借阅与邻里信箱均可免费使用。部分需要材料的活动会收取用于物料与设备维护的成本费，公益场次不收费，具体在每场活动说明中标注。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">不是住在附近的居民也可以参加吗？<span class="ico" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以。九九九二区对所在城市的所有人开放，很多成员是专程来参加某一类活动后留下的。我们更看重参与意愿，而不是居住距离。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何申请成为共创者？<span class="ico" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>先以普通成员身份参加两到三次活动，然后在活动结束后的交流环节向值守成员表达意愿，或通过加入邮件中的表单提交你想分享的方向。社区会安排一次面谈，共同确认主题、形式与支持方式。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">空间可以预约用于个人活动吗？<span class="ico" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>公共客厅与小剧场对成员开放预约，需提前一周提交主题、参与人数与使用时段。以学习、分享、公益为导向的活动优先排期，商业推广性质的使用需要单独沟通。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">旧物交换日收到的物品如何处理？<span class="ico" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>交换日结束后，未被取用的物品会由志愿者分类整理，可继续使用的部分捐赠给合作机构，无法使用的部分按本地回收规则处理，整个过程会在社区公告板公示。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>九九九二区</h4>
+        <p style="font-size:.92rem;max-width:30ch;">一个由成员共同维护的城市共创生活社区，专注于社区文化、日常共享与本地生活方式的长期实践。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#about">关于社区</a></li>
+          <li><a href="#life">社区生活</a></li>
+          <li><a href="#events">周末活动</a></li>
+          <li><a href="#creators">共创者</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>参与方式</h4>
+        <ul>
+          <li><a href="#join">加入成员</a></li>
+          <li><a href="#join">申请共创</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#story">社区故事</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>到访信息</h4>
+        <ul>
+          <li>公共客厅：周二至周日 10:00–21:00</li>
+          <li>共享厨房：周三、周六 17:30 起</li>
+          <li>天台菜园：周六 09:00–11:00</li>
+          <li>邮箱：hello@9992qu.example</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">© 2026 九九九二区 · 保留所有权利 · 本站内容为社区活动与生活方式介绍</div>
+  </div>
+</footer>
+
+<button class="top-btn" id="topBtn" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "九九九二区",
+  "description": "九九九二区是一个面向城市青年的共创生活社区，聚焦社区文化、周末活动、创作者共建与本地生活方式。",
+  "url": "https://www.9992qu.example/",
+  "email": "hello@9992qu.example",
+  "foundingDate": "2023",
+  "areaServed": "本地城区",
+  "knowsAbout": ["社区文化", "周末活动", "青年共创", "本地生活"]
+}
+</script>
+
+<script>
+(function(){
+  // mobile nav
+  var toggle = document.getElementById('menuToggle');
+  var nav = document.getElementById('mainNav');
+  toggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && nav.classList.contains('open')){
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+      toggle.setAttribute('aria-label','展开导航菜单');
+    }
+  });
+
+  // toast helper
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  // activity filter
+  var chips = document.querySelectorAll('.chip');
+  var items = document.querySelectorAll('#eventList .act');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      var f = chip.getAttribute('data-filter');
+      var shown = 0;
+      items.forEach(function(item){
+        var match = (f === 'all') || item.getAttribute('data-type') === f;
+        item.classList.toggle('hide', !match);
+        if(match) shown++;
+      });
+      showToast(f === 'all' ? '已显示全部 ' + shown + ' 场活动' : '已筛选出 ' + shown + ' 场活动');
+    });
+  });
+
+  // like / collect toggle
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    var base = parseInt(btn.getAttribute('data-count'), 10) || 0;
+    var on = false;
+    btn.addEventListener('click', function(){
+      on = !on;
+      var num = btn.querySelector('.num');
+      num.textContent = on ? base + 1 : base;
+      btn.innerHTML = (on ? '♥ 已收藏 ' : '♡ 收藏 ') + '<span class="num">' + (on ? base + 1 : base) + '</span>';
+      btn.style.background = on ? 'var(--accent-soft)' : '';
+      btn.style.borderColor = on ? 'var(--accent)' : '';
+      showToast(on ? '已加入你的收藏' : '已取消收藏');
+    });
+  });
+
+  // copy link
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var url = window.location.href;
+      function done(){
+        btn.textContent = '已复制';
+        showToast('活动链接已复制到剪贴板');
+        setTimeout(function(){ btn.textContent = '复制链接'; }, 1800);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(done).catch(function(){ showToast('复制失败，请手动选择链接'); });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = url;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch(e){ showToast('复制失败，请手动选择链接'); }
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var open = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(other){
+        other.classList.remove('open');
+        other.querySelector('.faq-q').setAttribute('aria-expanded','false');
+        other.querySelector('.faq-a').style.maxHeight = '0px';
+      });
+      if(!open){
+        item.classList.add('open');
+        q.setAttribute('aria-expanded','true');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // join form
+  var form = document.getElementById('joinForm');
+  var msg = document.getElementById('formMsg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var val = document.getElementById('email').value.trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+    if(!ok){
+      msg.textContent = '请填写有效的邮箱地址，我们才能把活动日历发给你。';
+      msg.style.color = '#ffd9c9';
+      return;
+    }
+    msg.textContent = '已收到！最近一期九九九二区活动日历将发送至 ' + val + '。';
+    msg.style.color = '#d4fffa';
+    form.reset();
+    showToast('订阅成功，感谢加入九九九二区');
+  });
+
+  // back to top
+  var topBtn = document.getElementById('topBtn');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ topBtn.classList.add('show'); }
+    else { topBtn.classList.remove('show'); }
+  }, {passive:true});
+  topBtn.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
